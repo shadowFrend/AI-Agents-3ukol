@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ReAct Agent Chat</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>🤖 ReAct Agent</h1>
+            <div class="header-actions">
+                <button id="newChatBtn" class="btn-primary">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <path d="M12 5v14M5 12h14"/>
+                    </svg>
+                    New Chat
+                </button>
+                <div class="session-info">
+                    Session: <span id="sessionId">default</span>
+                </div>
+            </div>
+        </header>
+
+        <main class="chat-container">
+            <div id="chatMessages" class="chat-messages">
+                <div class="welcome-message">
+                    <h2>Welcome to ReAct Agent!</h2>
+                    <p>I'm powered by Mistral and equipped with multiple tools:</p>
+                    <ul>
+                        <li>🔍 <strong>Tavily</strong> - Web search for current information</li>
+                        <li>📚 <strong>Wikipedia</strong> - Factual knowledge base</li>
+                        <li>🔢 <strong>Wolfram Alpha</strong> - Mathematical computations</li>
+                        <li>🧠 <strong>Memory</strong> - Conversation history</li>
+                    </ul>
+                    <p>Ask me anything! I'll think step-by-step and use the right tools to help you.</p>
+                </div>
+            </div>
+
+            <div class="input-container">
+                <div class="input-wrapper">
+                    <textarea
+                        id="messageInput"
+                        placeholder="Type your message here... (Press Enter to send, Shift+Enter for new line)"
+                        rows="1"
+                    ></textarea>
+                    <button id="sendBtn" class="send-btn" disabled>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+version: '3.8'
+
+services:
+  ollama:
+    image: ollama/ollama:latest
+    container_name: ollama
+    volumes:
+      - ollama_data:/root/.ollama
+    ports:
+      - "11434:11434"
+    networks:
+      - agent-network
+    command: serve
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+
+  mcp-server:
+    build: ./mcp-server
+    container_name: mcp-server
+    ports:
+      - "8001:8001"
+    networks:
+      - agent-network
+    env_file:
+      - .env
+    volumes:
+      - chat_memory:/app/memory
+    depends_on:
+      - ollama
+
+  agent:
+    build: ./agent
+    container_name: react-agent
+    ports:
+      - "8000:8000"
+    networks:
+      - agent-network
+    env_file:
+      - .env
+    depends_on:
+      - ollama
+      - mcp-server
+    volumes:
+      - ./agent/static:/app/static
+
+networks:
+  agent-network:
+    driver: bridge
+
+volumes:
+  ollama_data:
+  chat_memory:
